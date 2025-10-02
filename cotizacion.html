@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cotización Inteligente de PC</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { display: flex; background: #f4f6f9; color: #222; }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 260px; background: #2c3e50; color: white;
+      height: 100vh; padding: 20px; position: fixed; left: 0; top: 0;
+    }
+    .sidebar h1 { font-size: 22px; margin: 0 0 8px; }
+    .sidebar p { margin: 0 0 18px; color: #cbd5e1; font-size: 0.95rem; }
+    .sidebar ul { list-style: none; padding: 0; margin: 0; }
+    .sidebar ul li { margin: 8px 0; }
+    .sidebar ul li a {
+      display: block; color: white; text-decoration: none;
+      padding: 8px 10px; transition: background .15s ease;
+    }
+    .sidebar ul li a.active {
+      border-left: 4px solid #3498db; font-weight: 700; padding-left: 8px;
+    }
+
+    /* CONTENIDO */
+    .content { margin-left: 260px; padding: 28px; flex: 1; min-height: 100vh; }
+    h1, h2 { text-align: center; margin-top: 0; }
+
+    /* FORMULARIO */
+    form {
+      max-width: 900px; margin: 18px auto; padding: 18px;
+      border-radius: 8px; background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    label { display:block; margin-top:12px; font-weight:700; color:#1a1a1a; }
+    
+    /* ==== ESTILO MEJORADO PARA SELECT ==== */
+    select {
+      width: 100%;
+      max-width: 350px;
+      padding: 10px 14px;
+      margin: 8px 0 16px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      background-color: #fff;
+
+      /* Flecha moderna con SVG */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' height='24' width='24' stroke='%23999' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 16px;
+
+      font-size: 15px;
+      color: #333;
+
+      appearance: none;  
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      transition: all 0.25s ease-in-out;
+      cursor: pointer;
+    }
+
+    select:hover {
+      border-color: #4a90e2;
+      box-shadow: 0 0 6px rgba(74, 144, 226, 0.3);
+    }
+
+    select:focus {
+      outline: none;
+      border-color: #2a75d6;
+      box-shadow: 0 0 8px rgba(42, 117, 214, 0.5);
+    }
+
+    .perifericos { margin-top: 15px; padding: 10px; background: #f8f9fa; border-radius: 6px; }
+    .perifericos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 8px;
+    }
+    .perifericos-grid label {
+      display: flex; align-items: center;
+      padding: 6px; background: #fff; border-radius: 6px;
+      border: 1px solid #ddd; cursor: pointer;
+      font-weight: normal;
+    }
+    .perifericos-grid input { margin-right: 8px; }
+    button {
+      margin-top:16px; padding:10px 16px; border:none;
+      border-radius:6px; background:#2980b9; color:#fff;
+      cursor:pointer; font-weight:700;
+    }
+    button:hover { background:#3498db; }
+
+    /* RESULTADOS */
+    .comparaciones { max-width: 1000px; margin: 30px auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .card {
+      background:#fff; padding:20px; border-radius:10px;
+      box-shadow:0 2px 6px rgba(0,0,0,0.08);
+    }
+    .card h3 { margin-top:0; color:#154360; }
+    .card ul { margin:10px 0 0; padding-left:20px; list-style: "✔ "; }
+    .card ul li { margin:6px 0; font-size: 14px; }
+    .comparacion-final { max-width: 900px; margin: 40px auto; padding: 20px; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);}
+    .comparacion-final h2 { text-align:center; }
+    .comparacion-final table { width:100%; border-collapse: collapse; margin-top:15px;}
+    .comparacion-final table, th, td { border: 1px solid #ccc; }
+    .comparacion-final th, td { padding:10px; text-align:center;}
+    .acciones { text-align:center; margin:20px 0; }
+
+    .positivo { color: green; font-weight: bold; }
+    .negativo { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h1>Computadores</h1>
+    <p>Menú principal</p>
+    <ul>
+      <li><a href="index.html">📖 Introducción</a></li>
+      <li><a href="evolucion.html">📜 Evolución del Computador</a></li>
+      <li><a href="componentes.html">🔧 Partes del Computador</a></li>
+      <li><a href="ensamblaje.html">🖥️ Ensamblaje de PC</a></li>
+      <li><a href="mantenimiento.html">🛠️ Mantenimiento</a></li>
+      <li><a href="fichatecnica.html">📑 Fichas Técnicas</a></li>
+      <li><a href="expansion.html">💽 Expansión HDD y RAM</a></li>
+      <li><a href="fallas.html">⚠️ Efectos al quitar componentes</a></li>
+      <li><a href="cotizacion.html" class="active">💰 Cotización</a></li>
+    </ul>
+  </aside>
+
+  <!-- CONTENIDO -->
+  <main class="content">
+    <h1>💰 Cotización Inteligente de Equipos</h1>
+
+    <!-- INTRODUCCIÓN -->
+    <section id="descripcion" style="max-width:800px; margin:0 auto 25px; padding:20px; background:#fff; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+      <h2>📌 ¿Qué es esta cotización?</h2>
+      <p>
+        Esta herramienta está diseñada para <strong>orientar en la compra de computadores</strong>, 
+        mostrando comparaciones entre configuraciones de gama baja, media y alta.
+      </p>
+      <p>
+        Su propósito es brindar <strong>claridad y apoyo en la toma de decisiones</strong> de inversión tecnológica, 
+        permitiendo visualizar precios y periféricos adicionales de manera sencilla.
+      </p>
+      <p>
+        Está pensada para <strong>estudiantes</strong> que requieren equipos para estudio, 
+        <strong>profesionales y empresas</strong> que buscan estaciones de trabajo eficientes, 
+        y <strong>usuarios en general</strong> que desean un equipo acorde a su presupuesto y necesidades.
+      </p>
+    </section>
+
+    <p style="text-align:center; max-width:800px; margin:0 auto 20px;">
+      Selecciona las características que deseas para tu equipo y el sistema generará una comparación
+      entre una configuración de gama baja, media y alta.  
+      También podrás añadir periféricos opcionales.
+    </p>
+
+    <!-- FORMULARIO -->
+    <form id="cotizacionForm">
+      <!-- Procesador -->
+      <label for="procesador">Procesador</label>
+      <select id="procesador" required>
+        <option value="">-- Selecciona --</option>
+        <optgroup label="Básicos">
+          <option value="i3">Intel Core i3</option>
+          <option value="ryzen3">AMD Ryzen 3</option>
+        </optgroup>
+        <optgroup label="Intermedios">
+          <option value="i5">Intel Core i5</option>
+          <option value="ryzen5">AMD Ryzen 5</option>
+        </optgroup>
+        <optgroup label="Avanzados">
+          <option value="i7">Intel Core i7</option>
+          <option value="i9">Intel Core i9</option>
+          <option value="ryzen7">AMD Ryzen 7</option>
+        </optgroup>
+      </select>
+
+      <!-- Memoria RAM -->
+      <label for="ram">Memoria RAM</label>
+      <select id="ram" required>
+        <option value="">-- Selecciona --</option>
+        <optgroup label="Básica">
+          <option value="8">8 GB</option>
+        </optgroup>
+        <optgroup label="Recomendada">
+          <option value="16">16 GB</option>
+          <option value="32">32 GB</option>
+        </optgroup>
+      </select>
+
+      <!-- Tarjeta Gráfica -->
+      <label for="gpu">Tarjeta Gráfica</label>
+      <select id="gpu" required>
+        <option value="">-- Selecciona --</option>
+        <optgroup label="Integradas">
+          <option value="integrada">Integrada</option>
+        </optgroup>
+        <optgroup label="Gaming">
+          <option value="gtx1660">GTX 1660</option>
+          <option value="rtx3060">RTX 3060</option>
+        </optgroup>
+        <optgroup label="Profesional">
+          <option value="rtx4080">RTX 4080</option>
+        </optgroup>
+      </select>
+
+      <!-- Almacenamiento -->
+      <label for="almacenamiento">Disco Duro / SSD</label>
+      <select id="almacenamiento" required>
+        <option value="">-- Selecciona --</option>
+        <optgroup label="HDD">
+          <option value="2tbhdd">2 TB HDD</option>
+        </optgroup>
+        <optgroup label="SSD">
+          <option value="512ssd">512 GB SSD</option>
+          <option value="1tbssd">1 TB SSD</option>
+        </optgroup>
+      </select>
+
+      <!-- Monitor -->
+      <label for="monitor">Monitor</label>
+      <select id="monitor" required>
+        <option value="">-- Selecciona --</option>
+        <optgroup label="Básicos">
+          <option value="22">22 pulgadas</option>
+        </optgroup>
+        <optgroup label="Avanzados">
+          <option value="24">24 pulgadas</option>
+          <option value="27">27 pulgadas</option>
+        </optgroup>
+      </select>
+
+      <div class="perifericos">
+        <h3>🎧 Periféricos Opcionales</h3>
+        <div class="perifericos-grid">
+          <label><input type="checkbox" value="Teclado +$100.000" data-precio="100000"> Teclado</label>
+          <label><input type="checkbox" value="Mouse +$80.000" data-precio="80000"> Mouse</label>
+          <label><input type="checkbox" value="Parlantes +$150.000" data-precio="150000"> Parlantes</label>
+          <label><input type="checkbox" value="Impresora +$400.000" data-precio="400000"> Impresora</label>
+          <label><input type="checkbox" value="Auriculares +$120.000" data-precio="120000"> Auriculares</label>
+        </div>
+      </div>
+
+      <button type="submit">Generar Cotización</button>
+      <button type="button" id="btnReiniciar" style="background:#c0392b;">Reiniciar</button>
+      <button type="button" id="btnImprimir" style="background:#27ae60;">Imprimir Comparativa</button>
+    </form>
+
+    <!-- RESULTADOS -->
+    <section id="resultados" class="comparaciones"></section>
+    <section id="comparacion" class="comparacion-final"></section>
+  </main>
+
+<script>
+  const cotizacionForm = document.getElementById("cotizacionForm");
+  const resultados = document.getElementById("resultados");
+  const comparacion = document.getElementById("comparacion");
+  const btnReiniciar = document.getElementById("btnReiniciar");
+  const btnImprimir = document.getElementById("btnImprimir");
+
+  cotizacionForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    // Precios base por gama
+    const precios = {
+      baja: 1200000,
+      media: 2500000,
+      alta: 6000000
+    };
+
+    // Periféricos seleccionados
+    const perifericos = Array.from(document.querySelectorAll('.perifericos input:checked')).map(p => ({
+      nombre: p.value,
+      precio: parseInt(p.dataset.precio)
+    }));
+
+    // Agregar periféricos al precio total
+    let totalBaja = precios.baja;
+    let totalMedia = precios.media;
+    let totalAlta = precios.alta;
+
+    let listaPerifericos = "";
+    if (perifericos.length > 0) {
+      listaPerifericos = "<ul>" + perifericos.map(p => `<li>${p.nombre}</li>`).join("") + "</ul>";
+      perifericos.forEach(p => {
+        totalBaja += p.precio;
+        totalMedia += p.precio;
+        totalAlta += p.precio;
+      });
+    }
+
+    resultados.innerHTML = `
+      <div class="card">
+        <h3>⚡ Gama Baja</h3>
+        <p>Precio base: $1.200.000</p>
+        <p><strong>Total: $${totalBaja.toLocaleString()}</strong></p>
+        ${listaPerifericos}
+      </div>
+      <div class="card">
+        <h3>⚡ Gama Media</h3>
+        <p>Precio base: $2.500.000</p>
+        <p><strong>Total: $${totalMedia.toLocaleString()}</strong></p>
+        ${listaPerifericos}
+      </div>
+      <div class="card">
+        <h3>⚡ Gama Alta</h3>
+        <p>Precio base: $6.000.000</p>
+        <p><strong>Total: $${totalAlta.toLocaleString()}</strong></p>
+        ${listaPerifericos}
+      </div>
+    `;
+
+    // Función para dar color según positivo/negativo
+    const formatDiff = (diff) => {
+      return `<span class="${diff >= 0 ? 'positivo' : 'negativo'}">$${diff.toLocaleString()}</span>`;
+    };
+
+    // Comparación de diferencias
+    comparacion.innerHTML = `
+      <h2>📊 Comparación de Precios</h2>
+      <table>
+        <tr><th>Comparación</th><th>Diferencia</th></tr>
+        <tr><td>Baja vs Media</td><td>${formatDiff(totalMedia-totalBaja)}</td></tr>
+        <tr><td>Baja vs Alta</td><td>${formatDiff(totalAlta-totalBaja)}</td></tr>
+        <tr><td>Media vs Baja</td><td>${formatDiff(totalBaja-totalMedia)}</td></tr>
+        <tr><td>Media vs Alta</td><td>${formatDiff(totalAlta-totalMedia)}</td></tr>
+        <tr><td>Alta vs Baja</td><td>${formatDiff(totalBaja-totalAlta)}</td></tr>
+        <tr><td>Alta vs Media</td><td>${formatDiff(totalMedia-totalAlta)}</td></tr>
+      </table>
+    `;
+  });
+
+  // Botón reiniciar
+  btnReiniciar.addEventListener("click", () => {
+    cotizacionForm.reset();
+    resultados.innerHTML = "";
+    comparacion.innerHTML = "";
+  });
+
+  // Botón imprimir
+  btnImprimir.addEventListener("click", () => {
+    window.print();
+  });
+</script>
+</body>
+</html>

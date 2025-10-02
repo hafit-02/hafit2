@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partes del Computador</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <!-- ======== SIDEBAR ======== -->
+  <aside class="sidebar">
+    <h1>Computadores</h1>
+    <p>Menú principal</p>
+    <ul>
+      <li><a href="index.html">📖 Introducción</a></li>
+      <li><a href="evolucion.html">📜  Evolución del Computador</a></li>
+      <li><a href="componentes.html" class="active">🔧 Partes del Computador </a></li>
+      <li><a href="ensamblaje.html">🖥️ Ensamble y Desensamble del PC</a></li>
+	<a href="mantenimiento.html">🛠️ Mantenimientos</a>
+  <li><a href="fichatecnica.html">📑 Fichas Técnicas</a></li>
+<li><a href="expansion.html">💽 Expansión HDD y RAM</a></li>
+<li><a href="fallas.html">⚠️ Efectos al quitar componentes</a></li>
+<li><a href="cotizacion.html">💰 Cotización</a></li>
+    </ul>
+  </aside>
+
+  <!-- ======== CONTENIDO ======== -->
+  <main class="content">
+    <!-- Topbar -->
+    <div class="topbar">
+      <input type="text" placeholder="Buscar..." class="search-input">
+      <div class="user-info">
+        <div class="user-avatar">H</div>
+        <span>Usuario</span>
+      </div>
+    </div>
+
+    <!-- Introducción -->
+    <section class="intro">
+      <h1>Partes del Computador</h1>
+      <p class="description">
+        Un computador está compuesto por diferentes partes que trabajan en conjunto 
+        para procesar, almacenar y mostrar información. Estas se dividen en 
+        hardware (físicas) y periféricos.
+      </p>
+    </section>
+
+    <!-- Tarjetas de componentes -->
+    <section class="cards-container">
+      <!-- Internos -->
+      <div class="card card-blue">
+        <img src="img/motherboard.jpg" alt="Placa Base" class="card-img" onclick="openImage(this)">
+        <h2>Placa Base (Motherboard)</h2>
+        <p>Es la tarjeta principal donde se conectan todos los componentes del sistema: CPU, RAM, almacenamiento y tarjetas de expansión.</p>
+      </div>
+
+      <div class="card card-green">
+        <img src="img/cpu.jpg" alt="Procesador" class="card-img" onclick="openImage(this)">
+        <h2>Procesador (CPU)</h2>
+        <p>Es el cerebro del computador, encargado de interpretar y ejecutar instrucciones. Su velocidad se mide en GHz.</p>
+      </div>
+
+      <div class="card card-purple">
+        <img src="img/ram.jpg" alt="Memoria RAM" class="card-img" onclick="openImage(this)">
+        <h2>Memoria RAM</h2>
+        <p>Memoria de acceso rápido que almacena datos temporales mientras el computador está encendido.</p>
+      </div>
+
+      <div class="card card-blue">
+        <img src="img/ssd.jpg" alt="Disco Duro / SSD" class="card-img" onclick="openImage(this)">
+        <h2>Disco Duro / SSD</h2>
+        <p>Unidad de almacenamiento permanente de programas, documentos y sistema operativo. El SSD es más rápido que el HDD.</p>
+      </div>
+
+      <div class="card card-green">
+        <img src="img/fuente.jpg" alt="Fuente de Poder" class="card-img" onclick="openImage(this)">
+        <h2>Fuente de Poder</h2>
+        <p>Convierte la energía eléctrica en voltajes adecuados para que los demás componentes funcionen.</p>
+      </div>
+
+      <div class="card card-purple">
+        <img src="img/gpu.jpg" alt="Tarjeta Gráfica" class="card-img" onclick="openImage(this)">
+        <h2>Tarjeta Gráfica (GPU)</h2>
+        <p>Procesa los gráficos y las imágenes que se muestran en el monitor. Puede ser integrada o dedicada.</p>
+      </div>
+
+      <div class="card card-blue">
+        <img src="img/unidad_optica.jpg" alt="Unidad Óptica" class="card-img" onclick="openImage(this)">
+        <h2>Unidad Óptica</h2>
+        <p>Permite leer o grabar discos CD, DVD o Blu-ray. Hoy en día se usa menos debido a la nube y memorias USB.</p>
+      </div>
+
+      <div class="card card-green">
+        <img src="img/refrigeracion.jpg" alt="Sistema de Refrigeración" class="card-img" onclick="openImage(this)">
+        <h2>Sistema de Refrigeración</h2>
+        <p>Incluye ventiladores y disipadores que evitan el sobrecalentamiento de CPU, GPU y otros componentes.</p>
+      </div>
+
+      <!-- Periféricos -->
+      <div class="card card-blue">
+        <img src="img/monitor.jpg" alt="Monitor" class="card-img" onclick="openImage(this)">
+        <h2>Monitor</h2>
+        <p>Dispositivo de salida que muestra la información en forma visual.</p>
+      </div>
+
+      <div class="card card-green">
+        <img src="img/teclado.jpg" alt="Teclado" class="card-img" onclick="openImage(this)">
+        <h2>Teclado</h2>
+        <p>Dispositivo de entrada que permite introducir datos y comandos mediante teclas.</p>
+      </div>
+
+      <div class="card card-purple">
+        <img src="img/mouse.jpg" alt="Mouse" class="card-img" onclick="openImage(this)">
+        <h2>Mouse</h2>
+        <p>Dispositivo apuntador que facilita la interacción con los elementos gráficos en pantalla.</p>
+      </div>
+
+      <div class="card card-blue">
+        <img src="img/impresora.jpg" alt="Impresora" class="card-img" onclick="openImage(this)">
+        <h2>Impresora</h2>
+        <p>Convierte los documentos digitales en copias físicas sobre papel.</p>
+      </div>
+
+      <div class="card card-green">
+        <img src="img/altavoces.jpg" alt="Altavoces o Auriculares" class="card-img" onclick="openImage(this)">
+        <h2>Altavoces / Auriculares</h2>
+        <p>Permiten escuchar sonidos, música, notificaciones y otros audios del sistema.</p>
+      </div>
+
+      <div class="card card-purple">
+        <img src="img/microfono.jpg" alt="Micrófono" class="card-img" onclick="openImage(this)">
+        <h2>Micrófono</h2>
+        <p>Captura el sonido y lo convierte en señal digital para grabaciones o videollamadas.</p>
+      </div>
+
+      <div class="card card-blue">
+        <img src="img/webcam.jpg" alt="Cámara Web" class="card-img" onclick="openImage(this)">
+        <h2>Cámara Web</h2>
+        <p>Permite capturar video e imágenes, utilizada en videollamadas y transmisiones.</p>
+      </div>
+
+      <!-- Conectividad -->
+      <div class="card card-green">
+        <img src="img/puertos.jpg" alt="Puertos y Conectores" class="card-img" onclick="openImage(this)">
+        <h2>Puertos y Conectores</h2>
+        <p>Incluyen USB, HDMI, Ethernet y otros que permiten conectar periféricos y dispositivos externos.</p>
+      </div>
+
+      <div class="card card-purple">
+        <img src="img/tarjeta_red.jpg" alt="Tarjeta de Red" class="card-img" onclick="openImage(this)">
+        <h2>Tarjeta de Red</h2>
+        <p>Permite la conexión a Internet mediante cable (Ethernet) o inalámbrica (Wi-Fi).</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======== VISOR DE IMÁGENES ======== -->
+  <div id="imageViewer" class="image-viewer" onclick="closeImage()">
+    <span class="close">&times;</span>
+    <img id="viewerImg" class="viewer-content">
+  </div>
+
+  <!-- Script visor -->
+  <script>
+  function openImage(img) {
+    const viewer = document.getElementById("imageViewer");
+    const viewerImg = document.getElementById("viewerImg");
+
+    viewer.style.display = "flex";
+    viewerImg.src = img.src;
+
+    // 🔥 fuerza reflujo para que la animación funcione siempre
+    setTimeout(() => viewer.classList.add("show"), 10);
+  }
+
+  function closeImage() {
+    const viewer = document.getElementById("imageViewer");
+    viewer.classList.remove("show");
+    setTimeout(() => {
+      viewer.style.display = "none";
+    }, 400); // espera a que termine la transición
+  }
+</script>
+<script>
+  // === BARRA DE BÚSQUEDA ===
+  const searchInput = document.querySelector(".search-input");
+  const cards = document.querySelectorAll(".cards-container .card");
+
+  searchInput.addEventListener("keyup", () => {
+    const filter = searchInput.value.toLowerCase();
+
+    cards.forEach(card => {
+      const title = card.querySelector("h2").textContent.toLowerCase();
+      const text = card.querySelector("p").textContent.toLowerCase();
+
+      if (title.includes(filter) || text.includes(filter)) {
+        card.style.display = "block";
+      } else {
+        card.style.display = "none";
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

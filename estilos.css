@@ -1,0 +1,590 @@
+/* ======== ESTILO GENERAL ======== */
+/* Eliminar márgenes y scroll horizontal */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden; /* evita el scroll horizontal */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  display: flex;
+  height: 100vh;
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+/* ======== SIDEBAR ======== */
+.sidebar {
+  width: 260px;
+  background: #1e293b;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar h1 {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 5px;
+}
+
+.sidebar p {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin-bottom: 20px;
+}
+
+.sidebar ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar a {
+  text-decoration: none;
+  color: #cbd5e1;
+  padding: 10px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.3s;
+}
+
+.sidebar a:hover {
+  background: #334155;
+}
+
+.sidebar a.active {
+  background: #2563eb;
+  color: #fff;
+}
+
+/* ======== CONTENIDO ======== */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ======== TOPBAR ======== */
+.topbar {
+  background: #1e293b;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.search-input {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+  width: 250px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-avatar {
+  background: #2563eb;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* ======== SECCIONES ======== */
+.intro {
+  padding: 20px;
+}
+
+.intro h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.intro .description {
+  color: #94a3b8;
+}
+
+/* ======== TARJETAS ======== */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  color: #fff;
+}
+
+.card-blue {
+  background: #3b82f6;
+}
+
+.card-green {
+  background: #22c55e;
+}
+
+.card-purple {
+  background: #8b5cf6;
+}
+.card-img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+/* VISOR DE IMÁGENES (LIGHTBOX) */
+.image-viewer {
+  display: none; 
+  position: fixed; 
+  z-index: 9999; 
+  left: 0;
+  top: 0;
+  width: 100%; 
+  height: 100%; 
+  overflow: auto; 
+  background-color: rgba(0,0,0,0.9);
+  justify-content: center;
+  align-items: center;
+}
+
+.image-viewer img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(255,255,255,0.4);
+}
+
+.image-viewer .close {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  color: white;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+}
+/* ===== VISOR DE IMÁGENES ===== */
+.image-viewer {
+  display: none; /* oculto por defecto */
+  position: fixed;
+  z-index: 1000;
+  left: 0; 
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.8);
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-out;
+}
+
+.image-viewer .viewer-content {
+  max-width: 90%;
+  max-height: 90%;
+  transform: scale(0.7);      /* empieza más pequeño */
+  opacity: 0;                 /* empieza invisible */
+  transition: transform 0.4s ease, opacity 0.4s ease; /* animación suave */
+  border-radius: 10px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.6);
+}
+
+.image-viewer.show .viewer-content {
+  transform: scale(1); /* zoom suave al abrir */
+  opacity: 1;
+}
+
+.image-viewer .close {
+  position: absolute;
+  top: 15px;
+  right: 25px;
+  font-size: 40px;
+  color: #fff;
+  cursor: pointer;
+}
+/* Ajuste de las imágenes dentro de las tarjetas */
+.card img {
+  width: 200px;          /* Evita imágenes exageradas */
+  height: auto;          /* Mantiene la proporción */
+  border-radius: 10px;   /* Bordes redondeados */
+  margin-bottom: 10px;   /* Espacio debajo de la imagen */
+  object-fit: cover;     /* Recorta suave si es muy grande */
+  display: block;
+  margin-left: auto;
+  margin-right: auto;    /* Centra la imagen */
+}
+/* Contenedor principal */
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f6fa;
+  color: #333;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background: #1e293b;
+  color: #fff;
+  padding: 20px;
+}
+
+.sidebar nav a {
+  display: block;
+  padding: 10px;
+  margin: 5px 0;
+  color: #cbd5e1;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.sidebar nav a.active,
+.sidebar nav a:hover {
+  background: #2563eb;
+  color: #fff;
+}
+
+/* Contenido */
+.content {
+  flex: 1;
+  padding: 20px;
+}
+
+/* Tarjetas */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.card {
+  background: #1e2a38;
+  color: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0px 8px 20px rgba(0,0,0,0.4);
+}
+
+/* Barra de búsqueda */
+.search-bar {
+  margin: 20px 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+/* Arreglar scroll lateral en Evolución */
+.content {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.cards-container {
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.cards-container .card {
+  flex: 1 1 280px;
+  max-width: 100%; /* evita que se desborde */
+}
+html, body {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; /* bloquea el espacio lateral */
+}
+.card-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  display: block;
+}
+.card-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  display: block;
+}
+/* ==== MODAL IMAGEN ==== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  padding-top: 80px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.8);
+}
+
+.modal-content {
+  margin: auto;
+  display: block;
+  max-width: 80%;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(255,255,255,0.3);
+  animation: zoom 0.3s ease;
+}
+
+@keyframes zoom {
+  from {transform: scale(0.7);}
+  to {transform: scale(1);}
+}
+
+#caption {
+  margin: 15px auto;
+  text-align: center;
+  color: #ccc;
+  font-size: 16px;
+}
+
+.close {
+  position: absolute;
+  top: 30px;
+  right: 50px;
+  color: white;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.close:hover {
+  color: #ff5555;
+}
+/* ===== Modal Zoom ===== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  padding-top: 80px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.9);
+  text-align: center;
+}
+
+.modal-content {
+  margin: auto;
+  display: block;
+  max-width: 90%;
+  max-height: 80%;
+  border-radius: 10px;
+  box-shadow: 0 0 25px rgba(255,255,255,0.5);
+  transition: transform 0.3s ease;
+}
+
+.modal-content:hover {
+  transform: scale(1.05);
+}
+
+#caption {
+  margin-top: 10px;
+  color: #ddd;
+  font-size: 16px;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.close:hover {
+  color: #ff5555;
+}
+/* Eliminar espacio extra a la derecha */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden; /* Evita scroll horizontal */
+  box-sizing: border-box;
+}
+
+.layout {
+  display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    color: #2c3e50; /* mismo color que en las demás páginas */
+  }
+
+  /* ===== TITULOS PRINCIPALES ===== */
+  .intro h1 {
+    text-align: center;
+    font-size: 2.2em;
+    color: #1a5276; /* azul elegante */
+    margin-bottom: 10px;
+  }
+
+  .intro .description {
+    text-align: center;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #34495e;
+    margin-bottom: 20px;
+  }
+
+  /* ===== SELECT ===== */
+  select {
+    display: block;
+    margin: 0 auto 20px auto; /* centrado */
+    padding: 10px 15px;
+    font-size: 16px;
+    border: 2px solid #2980b9;
+    border-radius: 6px;
+    background: #fff;
+    color: #2c3e50;
+    cursor: pointer;
+  }
+
+  select:focus {
+    outline: none;
+    border-color: #1a5276;
+  }
+
+  /* ===== TITULOS DE MANTENIMIENTOS ===== */
+  .maintenance-steps h2 {
+    text-align: center;
+    font-size: 1.6em;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 15px;
+  }
+</style>
+@media print {
+  .sidebar { display: none; }      /* Ocultar sidebar */
+  form, #btnReiniciar, #btnImprimir { display: none; } /* Ocultar formulario y botones */
+  .content { margin-left: 0; width: 100%; }  /* Expandir contenido */
+}
+select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background: #fff url("data:image/svg+xml,%3Csvg fill='none' height='24' width='24' stroke='%23999' stroke-width='2' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 12px center;
+  background-size: 18px;
+  font-size: 15px;
+  color: #333;
+  appearance: none;   /* Quita estilo nativo */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  transition: all 0.2s ease-in-out;
+}
+
+select:hover {
+  border-color: #4a90e2;
+  box-shadow: 0 0 6px rgba(74, 144, 226, 0.3);
+}
+
+select:focus {
+  outline: none;
+  border-color: #2a75d6;
+  box-shadow: 0 0 8px rgba(42, 117, 214, 0.5);
+}
+/* ==== ESTILO MEJORADO PARA SELECT ==== */
+form label {
+  font-weight: bold;
+  margin-top: 10px;
+  display: block;
+}
+
+select {
+  width: 100%;
+  max-width: 300px;
+  padding: 10px 14px;
+  margin: 8px 0 16px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background-color: #fff;
+
+  /* Flecha moderna con SVG */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' height='24' width='24' stroke='%23999' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+
+  font-size: 15px;
+  color: #333;
+
+  appearance: none;  
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  transition: all 0.25s ease-in-out;
+  cursor: pointer;
+}
+
+select:hover {
+  border-color: #4a90e2;
+  box-shadow: 0 0 6px rgba(74, 144, 226, 0.3);
+}
+
+select:focus {
+  outline: none;
+  border-color: #2a75d6;
+  box-shadow: 0 0 8px rgba(42, 117, 214, 0.5);
+}
+
+

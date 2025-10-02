@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ficha Técnica - Mantenimiento</title>
+  <style>
+    /* RESET Y LAYOUT */
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; padding: 0; overflow-x: hidden; font-family: Arial, sans-serif; }
+    body {
+      display: flex;
+      background: #f4f6f9;
+      color: #222;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 260px;
+      background: #2c3e50;
+      color: white;
+      height: 100vh;
+      padding: 20px;
+      position: fixed;
+      left: 0;
+      top: 0;
+    }
+    .sidebar h1 { font-size: 22px; margin: 0 0 8px; }
+    .sidebar p { margin: 0 0 18px; color: #cbd5e1; font-size: 0.95rem; }
+    .sidebar ul { list-style: none; padding: 0; margin: 0; }
+    .sidebar ul li { margin: 8px 0; }
+    .sidebar ul li a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 0; /* quitar redondeo */
+      transition: background .15s ease;
+    }
+    .sidebar ul li a:hover {
+      background: rgba(255,255,255,0.06);
+    }
+
+    /* ESTILO PARA EL LINK ACTIVO (SIN "sombra/redondeo") */
+    .sidebar ul li a.active {
+      background: transparent;         /* sin fondo redondeado */
+      text-decoration: none;
+      font-weight: 700;
+      border-left: 4px solid #3498db;  /* indicador claro en el lateral */
+      padding-left: 8px;               /* compensar espacio */
+    }
+
+    /* CONTENIDO */
+    .content {
+      margin-left: 260px;
+      padding: 28px;
+      flex: 1;
+      min-height: 100vh;
+    }
+
+    h1, h2 { text-align: center; color: #1a1a1a; margin-top: 0; }
+    .intro { max-width: 900px; margin: 0 auto 20px; }
+    .intro p { color: #333; line-height: 1.4; margin: 10px 0; text-align: justify; }
+
+    /* FORMULARIO */
+    form {
+      max-width: 900px;
+      margin: 18px auto;
+      padding: 18px;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid #e3e6ea;
+    }
+
+    label { display:block; margin-top:12px; font-weight:700; color:#1a1a1a; }
+    input[type="text"], input[type="date"], input[type="number"], select, textarea {
+      width:100%; padding:10px; margin-top:6px; border-radius:6px; border:1px solid #d1d5db;
+      font-size:14px; color:#1a1a1a;
+    }
+    textarea { min-height:70px; resize:vertical; }
+
+    button[type="submit"] {
+      margin-top:16px; padding:10px 16px; border:none; border-radius:6px;
+      background:#2980b9; color:#fff; cursor:pointer; font-weight:700;
+    }
+    button[type="submit"]:hover { background:#3498db; }
+
+    .fichas-guardadas { max-width:900px; margin:22px auto; }
+    .ficha {
+      border:1px solid #d1d5db; background:#fff; border-radius:8px; padding:14px; margin-bottom:12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .ficha h3 { margin:0 0 8px; }
+    .ficha p { margin:6px 0; color:#1a1a1a; }
+    .ficha .actions { margin-top:10px; }
+    .ficha button { margin-right:8px; padding:8px 12px; border-radius:6px; border:none; cursor:pointer; font-weight:700; }
+    .btn-print { background:#2563eb; color:#fff; }
+    .btn-print:hover { background:#3b82f6; }
+    .btn-delete { background:#dc2626; color:#fff; }
+    .btn-delete:hover { background:#ef4444; }
+
+    /* LISTA DE MATERIALES */
+    #listaMateriales { margin:8px 0 0 18px; padding:0; }
+    #listaMateriales li { list-style: disc; margin:4px 0; color:#333; }
+
+    /* IMPRESIÓN: mostrar sólo la ficha seleccionada (como factura) */
+    @media print {
+      body * { visibility: hidden; }
+      .ficha.selected, .ficha.selected * { visibility: visible; }
+      .ficha.selected {
+        position: absolute; top: 0; left: 0; width: 100%; padding: 36px; border: none; box-shadow:none;
+      }
+    }
+
+    /* Pequeño responsive para móviles */
+    @media (max-width:800px) {
+      .sidebar { position: relative; width:100%; height:auto; }
+      .content { margin-left: 0; padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h1>Computadores</h1>
+    <p>Menú principal</p>
+    <ul>
+      <li><a href="index.html">📖 Introducción</a></li>
+      <li><a href="evolucion.html">📜 Evolución del Computador</a></li>
+      <li><a href="componentes.html">🔧 Partes del Computador</a></li>
+      <li><a href="ensamblaje.html">🖥️ Ensamblaje de PC</a></li>
+      <li><a href="mantenimiento.html">🛠️ Tipos de Mantenimiento</a></li>
+      <li><a href="fichatecnica.html" class="active">📑 Fichas Técnicas</a></li>
+<li><a href="expansion.html">💽 Expansión HDD y RAM</a></li>
+<li><a href="fallas.html">⚠️ Efectos al quitar componentes</a></li>
+<li><a href="cotizacion.html">💰 Cotización</a></li>
+    </ul>
+  </aside>
+
+  <!-- CONTENIDO -->
+  <main class="content">
+    <!-- INTRO EXPLICATIVA: qué, por qué, para qué, para quién -->
+    <section class="intro" aria-labelledby="intro-title">
+      <h1 id="intro-title">📑 Ficha Técnica de Mantenimiento</h1>
+
+      <h2 style="margin-top:8px; text-align:left;">¿Qué es una ficha técnica?</h2>
+      <p>
+        Una ficha técnica de mantenimiento es un documento estructurado que registra de forma
+        clara y precisa los trabajos realizados sobre un equipo de cómputo. Incluye datos del
+        cliente, características del equipo, tipo de intervención, piezas cambiadas, materiales
+        usados, costos y observaciones técnicas.
+      </p>
+
+      <h2 style="margin-top:8px; text-align:left;">¿Por qué se utiliza?</h2>
+      <p>
+        Porque facilita el seguimiento histórico del equipo, ayuda a controlar garantías y gastos,
+        y sirve como comprobante para el cliente y para el proveedor del servicio. Es una herramienta
+        clave para la trazabilidad y la responsabilidad técnica.
+      </p>
+
+      <h2 style="margin-top:8px; text-align:left;">¿Para qué sirve?</h2>
+      <p>
+        Para documentar los mantenimientos, estimar y auditar costos (mano de obra y repuestos),
+        planificar mantenimientos futuros y respaldar reclamos o garantías. También sirve como base
+        para informes técnicos y órdenes de trabajo.
+      </p>
+
+      <h2 style="margin-top:8px; text-align:left;">¿Para quién está dirigida?</h2>
+      <p>
+        Para técnicos en informática, empresas de soporte, departamentos de TI en instituciones,
+        usuarios finales que requieren comprobantes del servicio y cualquier persona u organización
+        que necesite llevar control de la historia de mantenimiento de equipos.
+      </p>
+    </section>
+
+    <!-- FORMULARIO -->
+    <form id="fichaForm" aria-labelledby="form-title">
+      <h2 id="form-title">Crear / Generar Ficha Técnica</h2>
+
+      <label for="cliente">Nombre del Cliente:</label>
+      <input type="text" id="cliente" placeholder="Ej: Juan Pérez" required>
+
+      <label for="fecha">Fecha:</label>
+      <input type="date" id="fecha" required>
+
+      <label for="equipo">Características del Equipo:</label>
+      <textarea id="equipo" placeholder="Ej: PC de escritorio, Intel i5, 8GB RAM, 1TB HDD"></textarea>
+
+      <label for="tipo">Selecciona el tipo de mantenimiento:</label>
+      <select id="tipo" required>
+        <option value="">-- Selecciona --</option>
+        <option value="preventivo">Preventivo</option>
+        <option value="correctivo">Correctivo</option>
+        <option value="predictivo">Predictivo</option>
+      </select>
+
+      <!-- detalles dinámicos -->
+      <div id="detalles" aria-live="polite"></div>
+
+      <label for="observaciones">Observaciones:</label>
+      <textarea id="observaciones" placeholder="Ej: Se observó suciedad interna, se cambió ventilador, etc."></textarea>
+
+      <label for="tecnico">Técnico Responsable:</label>
+      <input type="text" id="tecnico" placeholder="Ej: Carlos Gómez">
+
+      <button type="submit">Guardar Ficha Técnica</button>
+    </form>
+
+    <!-- FICHAS GUARDADAS -->
+    <section class="fichas-guardadas" aria-labelledby="fichas-title">
+      <h2 id="fichas-title">Fichas Técnicas Guardadas</h2>
+      <div id="listaFichas" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script>
+    const tipoSelect = document.getElementById("tipo");
+    const detallesDiv = document.getElementById("detalles");
+    const fichaForm = document.getElementById("fichaForm");
+    const listaFichas = document.getElementById("listaFichas");
+
+    const materialesDisponibles = [
+      "Destornillador",
+      "Pasta térmica",
+      "Alcohol isopropílico",
+      "Brocha antiestática",
+      "Aire comprimido",
+      "Multímetro"
+    ];
+
+    // Manejo del contenido dinámico según tipo
+    tipoSelect.addEventListener("change", () => {
+      const tipo = tipoSelect.value;
+      detallesDiv.innerHTML = "";
+
+      if (tipo === "preventivo") {
+        detallesDiv.innerHTML = `
+          <label>Costo fijo (preventivo):</label>
+          <input type="text" value="65000" readonly aria-readonly="true">
+        `;
+      }
+
+      if (tipo === "correctivo") {
+        detallesDiv.innerHTML = `
+          <label>Costo de pieza cambiada:</label>
+          <input type="number" id="pieza" placeholder="Ingresa costo de la pieza">
+
+          <label>Mano de obra (fija):</label>
+          <input type="text" value="22455" readonly aria-readonly="true">
+
+          <label>Selecciona materiales:</label>
+          <select id="materiales">
+            <option value="">-- Selecciona material --</option>
+            ${materialesDisponibles.map(m => `<option value="${m}">${m}</option>`).join('')}
+          </select>
+          <ul id="listaMateriales" aria-live="polite"></ul>
+        `;
+
+        // añadir listener a selector de materiales (se crea dinámicamente)
+        const materialesSelect = detallesDiv.querySelector("#materiales");
+        const listaMateriales = detallesDiv.querySelector("#listaMateriales");
+        let seleccionados = [];
+
+        materialesSelect.addEventListener("change", () => {
+          const material = materialesSelect.value;
+          if (material && !seleccionados.includes(material)) {
+            seleccionados.push(material);
+            const li = document.createElement("li");
+            li.textContent = material;
+            listaMateriales.appendChild(li);
+          }
+          materialesSelect.value = "";
+        });
+      }
+
+      if (tipo === "predictivo") {
+        detallesDiv.innerHTML = `
+          <label>Costo estimado (predictivo):</label>
+          <input type="text" value="90000" readonly aria-readonly="true">
+        `;
+      }
+    });
+
+    // Guardado y renderizado de fichas en la lista (temporal en memoria)
+    fichaForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const cliente = document.getElementById("cliente").value.trim();
+      const fecha = document.getElementById("fecha").value;
+      const equipo = document.getElementById("equipo").value.trim();
+      const observaciones = document.getElementById("observaciones").value.trim();
+      const tecnico = document.getElementById("tecnico").value.trim();
+      const tipo = tipoSelect.value;
+
+      if (!tipo) return alert("Selecciona un tipo de mantenimiento");
+
+      // Generar contenido de ficha
+      const fichaDiv = document.createElement("div");
+      fichaDiv.className = "ficha";
+
+      let detalleHtml = `
+        <h3>📑 Mantenimiento ${tipo.charAt(0).toUpperCase() + tipo.slice(1)}</h3>
+        <p><strong>Cliente:</strong> ${cliente}</p>
+        <p><strong>Fecha:</strong> ${fecha}</p>
+        <p><strong>Equipo:</strong> ${equipo || 'No especificado'}</p>
+      `;
+
+      if (tipo === "preventivo") {
+        detalleHtml += `<p><strong>Costo:</strong> $65.000</p>`;
+      } else if (tipo === "correctivo") {
+        const pieza = parseInt(document.getElementById("pieza")?.value || 0);
+        const manoObra = 22455;
+        const total = pieza + manoObra;
+        const materiales = Array.from(detallesDiv.querySelectorAll("#listaMateriales li"))
+          .map(li => li.textContent).join(", ");
+        detalleHtml += `
+          <p><strong>Pieza:</strong> $${pieza}</p>
+          <p><strong>Mano de obra:</strong> $${manoObra}</p>
+          <p><strong>Materiales:</strong> ${materiales || 'Ninguno'}</p>
+          <p><strong>Total:</strong> $${total}</p>
+        `;
+      } else if (tipo === "predictivo") {
+        detalleHtml += `<p><strong>Costo estimado:</strong> $90.000</p>`;
+      }
+
+      detalleHtml += `
+        <p><strong>Observaciones:</strong> ${observaciones || 'Ninguna'}</p>
+        <p><strong>Técnico:</strong> ${tecnico || 'No especificado'}</p>
+      `;
+
+      fichaDiv.innerHTML = detalleHtml;
+
+      // Botones: imprimir y eliminar
+      const actionsDiv = document.createElement("div");
+      actionsDiv.className = "actions";
+
+      const imprimirBtn = document.createElement("button");
+      imprimirBtn.type = "button";
+      imprimirBtn.className = "btn-print";
+      imprimirBtn.textContent = "Imprimir";
+      imprimirBtn.addEventListener("click", () => {
+        // marcar esta ficha como seleccionada y lanzar impresión
+        document.querySelectorAll(".ficha").forEach(f => f.classList.remove("selected"));
+        fichaDiv.classList.add("selected");
+        window.print();
+      });
+
+      const eliminarBtn = document.createElement("button");
+      eliminarBtn.type = "button";
+      eliminarBtn.className = "btn-delete";
+      eliminarBtn.textContent = "Eliminar";
+      eliminarBtn.addEventListener("click", () => fichaDiv.remove());
+
+      actionsDiv.appendChild(imprimirBtn);
+      actionsDiv.appendChild(eliminarBtn);
+      fichaDiv.appendChild(actionsDiv);
+
+      listaFichas.appendChild(fichaDiv);
+
+      // reset form
+      fichaForm.reset();
+      detallesDiv.innerHTML = "";
+    });
+  </script>
+
+</body>
+</html>

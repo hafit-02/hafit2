@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guía Completa de Computadoras</title>
+  <style>
+    /* RESET BÁSICO */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background-color: #0f172a;
+      color: #cbd5e1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-container {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* MENÚ LATERAL */
+    nav.sidebar {
+      width: 240px;
+      background-color: #1e293b;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    nav.sidebar h1 {
+      color: #60a5fa;
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    nav.sidebar p {
+      color: #94a3b8;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    nav.sidebar ul {
+      list-style: none;
+    }
+
+    nav.sidebar ul li {
+      margin-bottom: 15px;
+    }
+
+    nav.sidebar ul li a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      transition: background-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    nav.sidebar ul li a:hover,
+    nav.sidebar ul li a.active {
+      background-color: #2563eb;
+      color: white;
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    /* BARRA SUPERIOR */
+    header.topbar {
+      background-color: #1e293b;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      justify-content: space-between;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    .topbar .search-input {
+      background-color: #334155;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      width: 320px;
+      color: white;
+      font-size: 0.9rem;
+    }
+
+    .topbar .search-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .topbar .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .topbar .user-avatar {
+      width: 30px;
+      height: 30px;
+      background-color: #3b82f6;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    main.content {
+      flex-grow: 1;
+      background-color: #0f172a;
+      padding: 40px 50px;
+      overflow-y: auto;
+    }
+
+    main.content h1 {
+      color: #818cf8;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    main.content p.description {
+      max-width: 600px;
+      margin-bottom: 24px;
+      color: #cbd5e1;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    /* BOTONES */
+    .btn-primary, .btn-secondary {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 22px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-right: 12px;
+      transition: background-color 0.3s ease;
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .btn-primary { background-color: #2563eb; }
+    .btn-primary:hover { background-color: #3b82f6; }
+
+    .btn-secondary { background-color: #475569; }
+    .btn-secondary:hover { background-color: #64748b; }
+
+    /* TARJETAS */
+    .cards-container {
+      display: flex;
+      gap: 24px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background-color: #1e293b;
+      border-radius: 12px;
+      padding: 20px 25px;
+      flex: 1 1 280px;
+      color: white;
+      box-shadow: 0 2px 8px rgb(0 0 0 / 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+    }
+
+    .card .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    .card-blue .icon-box { background-color: #3b82f6; }
+    .card-green .icon-box { background-color: #22c55e; }
+    .card-purple .icon-box { background-color: #a855f7; }
+
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      flex-grow: 1;
+    }
+
+    /* DATOS CURIOSOS */
+    .fun-facts {
+      background-color: #1e293b;
+      border-radius: 12px;
+      margin-top: 50px;
+      padding: 20px 30px;
+      color: white;
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .fact { flex: 1 1 200px; }
+    .fact h4 { font-weight: 700; margin-bottom: 6px; font-size: 1.5rem; }
+    .fact p { font-size: 0.9rem; color: #cbd5e1; }
+
+    .fact-blue h4 { color: #3b82f6; }
+    .fact-green h4 { color: #22c55e; }
+    .fact-purple h4 { color: #a855f7; }
+
+    @media (max-width: 900px) {
+      nav.sidebar { display: none; }
+      main.content { padding: 30px 20px; }
+      .cards-container { flex-direction: column; }
+      .fun-facts { flex-direction: column; gap: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- MENÚ LATERAL -->
+    <nav class="sidebar">
+      <h1>
+        <svg class="icon" viewBox="0 0 24 24"><path d="M3 4h18v2H3V4zm3 5h12v2H6V9zm-3 5h18v2H3v-2z"/></svg>
+        Computadoras
+      </h1>
+      <p>Guía Completa</p>
+      <ul>
+        <li><a href="index.html" class="active">📖 Introducción</a></li>
+        <li><a href="evolucion.html">📜 Evolución del Computador</a></li>
+        <li><a href="componentes.html">🔧 Partes del Computador</a></li>
+<li><a href="ensamblaje.html">🖥️ Ensamble y Desensamble del PC</a></li>
+<li><a href="mantenimiento.html">🛠️ Mantenimientos</a></li>
+  <li><a href="fichatecnica.html">📑 Fichas Técnicas</a></li>
+<li><a href="expansion.html">💽 Expansión HDD y RAM</a></li>
+<li><a href="fallas.html">⚠️ Efectos al quitar componentes</a></li>
+<li><a href="cotizacion.html">💰 Cotización</a></li>
+      </ul>
+    </nav>
+
+    <!-- CONTENIDO -->
+    <main class="content">
+      <header class="topbar">
+        <input class="search-input" type="search" placeholder="Buscar en la documentación..." />
+        <div class="user-info">
+          <div class="user-avatar">U</div>
+          Usuario
+        </div>
+      </header>
+
+      <section class="intro">
+        <h1>Guía Completa de Computadoras</h1>
+        <p class="description">
+          Todo lo que necesitas saber sobre computadoras: desde su evolución histórica hasta el ensamblaje moderno.
+        </p>
+      <div>
+  <a href="evolucion.html" class="btn-primary">Comenzar Tutorial</a>
+  <a href="componentes.html" class="btn-primary">Ver Componentes</a>
+  <a href="mantenimiento.html" class="btn-primary">Mantenimientos</a>
+  <a href="fichatecnica.html" class="btn-primary">crea tu ficha Tecnica</a>
+  <a href="fallas.html" class="btn-primary">fallas</a>
+  <a href="cotizacion.html" class="btn-primary">crea tu cotizacion</a>
+</div>
+
+      </section>
+
+      <!-- TARJETAS -->
+      <section class="cards-container">
+        <a href="evolucion.html" class="card card-blue">
+          <div class="icon-box">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 2v4m0 12v4m8-8h-4M4 12H0m16.24-4.24l-2.83 2.83M6.59 17.66l-2.83 2.83M16.24 16.24l-2.83-2.83M6.59 6.34L3.76 9.17"/></svg>
+          </div>
+          <h3>Evolución del Computador</h3>
+          <p>Descubre la fascinante historia de las computadoras desde el ábaco hasta las máquinas modernas.</p>
+        </a>
+
+        <a href="componentes.html" class="card card-green">
+          <div class="icon-box">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M9 2h6v2H9zM3 6h18v12H3zM9 20h6v2H9z"/></svg>
+          </div>
+          <h3>Componentes del PC</h3>
+          <p>Aprende sobre cada parte que compone una computadora y su función específica.</p>
+        </a>
+
+        <a href="ensamblaje.html" class="card card-purple">
+          <div class="icon-box">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zm0 12l-10 5 10 5 10-5-10-5z"/></svg>
+          </div>
+          <h3>Ensamblaje de PC</h3>
+          <p>Guía paso a paso para desarmar y ensamblar una computadora de escritorio.</p>
+        </a>
+      </section>
+
+      <!-- DATOS CURIOSOS -->
+      <section class="fun-facts">
+        <div class="fact fact-blue">
+          <h4>1945</h4>
+          <p>Primera computadora electrónica (ENIAC)</p>
+        </div>
+        <div class="fact fact-green">
+          <h4>30+</h4>
+          <p>Componentes principales en una PC</p>
+        </div>
+        <div class="fact fact-purple">
+          <h4>80+</h4>
+          <p>Años de evolución computacional</p>
+        </div>
+      </section>
+    </main>
+  </div>
+<!-- SCRIPT DE BÚSQUEDA -->
+<script>
+  const searchInput = document.querySelector(".search-input");
+  const cards = document.querySelectorAll(".cards-container .card");
+
+  searchInput.addEventListener("keyup", () => {
+    const filter = searchInput.value.toLowerCase();
+
+    cards.forEach(card => {
+      const title = card.querySelector("h3").textContent.toLowerCase();
+      const text = card.querySelector("p").textContent.toLowerCase();
+
+      if (title.includes(filter) || text.includes(filter)) {
+        card.style.display = "block"; // mostrar coincidencia
+      } else {
+        card.style.display = "none";  // ocultar si no coincide
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

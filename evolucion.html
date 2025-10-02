@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evolución del Computador</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <!-- ======== SIDEBAR ======== -->
+  <aside class="sidebar">
+    <h1>Computadores</h1>
+    <p>Menú principal</p>	 
+    <ul>
+      <li><a href="index.html">📖 Introducción</a></li>
+      <li><a href="evolucion.html" class="active">📜 Evolución del Computador</a></li>
+      <li><a href="componentes.html">🔧 Partes del Computador</a></li>
+      <li><a href="ensamblaje.html">🖥️ Ensamble y Desensamble del PC</a></li>
+ <li><a href="mantenimiento.html">🛠️ Mantenimientos</a></li>
+  <li><a href="fichatecnica.html">📑 Fichas Técnicas</a></li>
+<li><a href="expansion.html">💽 Expansión HDD y RAM</a></li>
+<li><a href="fallas.html">⚠️ Efectos al quitar componentes</a></li>
+<li><a href="cotizacion.html">💰 Cotización</a></li>
+    </ul>
+  </aside>
+
+
+ <!-- ======== CONTENIDO ======== -->
+  <main class="content">
+    <!-- Topbar -->
+    <div class="topbar">
+      <input type="text" placeholder="Buscar..." class="search-input">
+      <div class="user-info">
+        <div class="user-avatar">H</div>
+        <span>Usuario</span>
+      </div>
+    </div>
+
+
+    <!-- INTRODUCCIÓN -->
+    <section class="intro">
+      <h1>Evolución del Computador</h1>
+      <p class="description">
+        La evolución de los computadores ha sido un proceso continuo que inició con simples herramientas de cálculo
+        y hoy nos lleva a la inteligencia artificial y la computación cuántica.
+        A continuación, un recorrido detallado por sus principales etapas:
+      </p>
+    </section>
+
+    <!-- TARJETAS DE EVOLUCIÓN -->
+    <section class="cards-container">
+
+  <article class="card card-blue">
+    <img src="img/abaco.jpg" alt="Ábaco" class="card-img" onclick="openImage(this)">
+    <h3>0. Antecedentes (Ábaco – 1642)</h3>
+    <p>
+      El ábaco fue la primera herramienta de cálculo. Más tarde, Blaise Pascal creó la Pascalina,
+      y Leibniz mejoró las calculadoras mecánicas con operaciones más complejas.
+    </p>
+  </article>
+
+  <article class="card card-green">
+    <img src="img/1.jpg" alt="Máquina Analítica de Babbage" class="card-img" onclick="openImage(this)">
+    <h3>1. Máquinas de Cálculo Mecánicas (siglo XIX)</h3>
+    <p>
+      Charles Babbage diseñó la “Máquina Analítica”, considerada el primer concepto de computadora programable.
+      Ada Lovelace creó el primer algoritmo, convirtiéndose en la primera programadora de la historia.
+    </p>
+  </article>
+
+  <article class="card card-purple">
+    <img src="img/2.jpg" alt="Zuse Z3" class="card-img" onclick="openImage(this)">
+    <h3>2. Computadoras Electromecánicas (1930–1940)</h3>
+    <p>
+      Se utilizaron relés electromecánicos para realizar cálculos. Ejemplo: la Zuse Z3,
+      considerada la primera computadora programable totalmente funcional.
+    </p>
+  </article>
+
+  <article class="card card-blue">
+    <img src="img/3.jpg" alt="ENIAC" class="card-img" onclick="openImage(this)">
+    <h3>3. Primera Generación (1940–1956)</h3>
+    <p>
+      Computadoras con tubos de vacío, enormes y costosas. Ejemplos: ENIAC, UNIVAC.
+      Usadas en cálculos militares y científicos, requerían salas enteras y gran consumo energético.
+    </p>
+  </article>
+
+  <article class="card card-green">
+    <img src="img/4.jpg" alt="Transistor" class="card-img" onclick="openImage(this)">
+    <h3>4. Segunda Generación (1956–1963)</h3>
+    <p>
+      Los transistores reemplazaron los tubos de vacío. Computadoras más pequeñas,
+      rápidas y confiables. Surgen los lenguajes de programación (COBOL, FORTRAN).
+    </p>
+  </article>
+
+  <article class="card card-purple">
+    <img src="img/5.jpg" alt="Circuitos Integrados" class="card-img" onclick="openImage(this)">
+    <h3>5. Tercera Generación (1964–1971)</h3>
+    <p>
+      Introducción de circuitos integrados, reducción drástica de tamaño y costo.
+      Se desarrollan sistemas operativos y la multiprogramación.
+    </p>
+  </article>
+
+  <article class="card card-blue">
+    <img src="img/6.jpg" alt="Microprocesador Intel 4004" class="card-img" onclick="openImage(this)">
+    <h3>6. Cuarta Generación (1971–1980)</h3>
+    <p>
+      Nacen los microprocesadores (Intel 4004). Surgen las primeras computadoras personales
+      (Apple II, IBM PC). Aparece el software comercial.
+    </p>
+  </article>
+
+  <article class="card card-green">
+    <img src="img/7.jpg" alt="Interfaces gráficas y portátiles" class="card-img" onclick="openImage(this)">
+    <h3>7. Quinta Generación (1980–2000)</h3>
+    <p>
+      Enfocada en inteligencia artificial inicial. Computadoras más pequeñas, portátiles,
+      con interfaces gráficas de usuario (GUI). Internet empieza a expandirse.
+    </p>
+  </article>
+
+  <article class="card card-purple">
+    <img src="img/8.jpg" alt="Laptop moderna" class="card-img" onclick="openImage(this)">
+    <h3>8. Sexta Generación (2000–Actualidad)</h3>
+    <p>
+      Computadoras portátiles, smartphones y tablets. Conectividad global a través de internet,
+      nube y redes sociales. Procesadores multinúcleo y gran capacidad de almacenamiento.
+    </p>
+  </article>
+
+  <article class="card card-blue">
+    <img src="img/9.jpg" alt="Inteligencia Artificial" class="card-img" onclick="openImage(this)">
+    <h3>9. Tendencias Actuales</h3>
+    <p>
+      Inteligencia artificial avanzada, realidad aumentada, realidad virtual,
+      computación en la nube y Big Data. Se apunta a la automatización total.
+    </p>
+  </article>
+
+  <article class="card card-green">
+    <img src="img/10.jpg" alt="Computadora cuántica" class="card-img" onclick="openImage(this)"g>
+    <h3>10. Futuro: Computación Cuántica</h3>
+    <p>
+      Uso de qubits en lugar de bits para realizar cálculos imposibles para las computadoras clásicas.
+      Promete revolucionar la medicina, la criptografía y la simulación científica.
+    </p>
+  </article>
+
+</section>
+<!-- ==== MODAL PARA AMPLIAR IMÁGENES ==== -->
+<div id="imgModal" class="modal" onclick="closeImage()">
+  <span class="close">&times;</span>
+  <img class="modal-content" id="modalImg">
+  <div id="caption"></div>
+</div>
+
+<!-- ==== SCRIPT ==== -->
+<script>
+  function openImage(img) {
+    const modal = document.getElementById("imgModal");
+    const modalImg = document.getElementById("modalImg");
+    const caption = document.getElementById("caption");
+
+    modal.style.display = "block";
+    modalImg.src = img.src;
+    caption.textContent = img.alt;
+  }
+
+  function closeImage() {
+    document.getElementById("imgModal").style.display = "none";
+  }
+</script>
+
+</main>
+</body>
+</html>

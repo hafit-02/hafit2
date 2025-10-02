@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mantenimientos del PC</title>
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      color: #2c3e50; /* mismo color que en las demás páginas */
+    }
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 220px;
+      background: #2c3e50;
+      color: #fff;
+      padding: 20px;
+      overflow-y: auto;   /* 👉 Scroll vertical */
+      overflow-x: hidden; /* 👉 Evitar scroll horizontal */
+      scrollbar-width: thin;         /* Firefox */
+      scrollbar-color: #3498db #2c3e50; /* Firefox */
+    }
+
+    /* 👉 Personalización scroll para navegadores Webkit (Chrome, Edge, Safari) */
+    .sidebar::-webkit-scrollbar {
+      width: 8px;
+    }
+    .sidebar::-webkit-scrollbar-track {
+      background: #2c3e50;
+    }
+    .sidebar::-webkit-scrollbar-thumb {
+      background-color: #3498db;
+      border-radius: 4px;
+    }
+
+    .sidebar h1 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sidebar ul li {
+      margin: 10px 0;
+    }
+
+    .sidebar ul li a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .sidebar ul li a.active {
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    .content {
+      margin-left: 240px;
+      padding: 20px;
+    }
+
+    .intro {
+      margin-bottom: 20px;
+    }
+
+    select {
+      padding: 8px;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    .maintenance-steps {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      margin-bottom: 20px;
+    }
+
+    .maintenance-steps h2 {
+      text-align: center;
+      margin-bottom: 15px;
+      color: #34495e;
+    }
+
+    .maintenance-steps ol {
+      padding-left: 20px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .video-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 15px;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .video-container iframe {
+      width: 560px;
+      height: 315px;
+      border: none;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .video-link {
+      text-decoration: none;
+      background: #3498db;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .video-link:hover {
+      background: #2980b9;
+    }
+  </style>
+</head>
+<body>
+  <!-- ======== SIDEBAR ======== -->
+  <aside class="sidebar">
+    <h1>Computadores</h1>
+    <p>Menú principal</p>
+    <ul>
+      <li><a href="index.html">📖 Introducción</a></li>
+      <li><a href="evolucion.html">📜 Evolución del Computador</a></li>
+      <li><a href="componentes.html">🔧 Partes del Computador</a></li>
+      <li><a href="ensamblaje.html">🖥️ Ensamble y Desensamble del PC</a></li>
+      <li><a href="mantenimiento.html" class="active">🛠️ Mantenimientos</a></li>
+      <li><a href="fichatecnica.html">📑 Fichas Técnicas</a></li>
+      <li><a href="expansion.html">💽 Expansión HDD y RAM</a></li>
+<li><a href="fallas.html">⚠️ Efectos al quitar componentes</a></li>
+<li><a href="cotizacion.html">💰 Cotización</a></li>
+      <!-- 👉 Aquí puedes añadir más enlaces y la barra hará scroll -->
+    </ul>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="content">
+    <!-- INTRODUCCIÓN -->
+    <section class="intro">
+      <h1>Mantenimientos del PC</h1>
+      <p class="description">
+        Selecciona el tipo de mantenimiento que deseas consultar y sigue los pasos detallados:
+      </p>
+      <select id="maintenanceSelector" onchange="showMaintenance()">
+        <option value="">-- Selecciona un tipo de mantenimiento --</option>
+        <option value="preventivo">🔹 Preventivo</option>
+        <option value="correctivo">🔹 Correctivo</option>
+        <option value="predictivo">🔹 Predictivo</option>
+      </select>
+    </section>
+
+    <!-- MANTENIMIENTO PREVENTIVO -->
+    <div id="preventivo" class="maintenance-steps hidden">
+      <h2>🔹 Mantenimiento Preventivo</h2>
+      <ol>
+        <li>Apagar y desconectar el equipo.</li>
+        <li>Usar pulsera antiestática.</li>
+        <li>Limpieza externa e interna con aire comprimido.</li>
+        <li>Revisión de cables y conexiones.</li>
+        <li>Aplicar pasta térmica si es necesario.</li>
+        <li>Actualizar software y controladores.</li>
+      </ol>
+      <div class="video-container">
+        <iframe 
+          src="https://www.youtube.com/embed/BCnQGgctQ_Y"
+          title="Mantenimiento Preventivo PC"
+          allowfullscreen>
+        </iframe>
+        <a class="video-link" href="https://youtu.be/BCnQGgctQ_Y" target="_blank">🔗 Ver en YouTube</a>
+      </div>
+    </div>
+
+    <!-- MANTENIMIENTO CORRECTIVO -->
+    <div id="correctivo" class="maintenance-steps hidden">
+      <h2>🔹 Mantenimiento Correctivo</h2>
+      <ol>
+        <li>Identificar la falla o daño en el equipo.</li>
+        <li>Desensamblar los componentes afectados.</li>
+        <li>Reemplazar o reparar piezas defectuosas.</li>
+        <li>Volver a ensamblar cuidadosamente el PC.</li>
+        <li>Realizar pruebas de funcionamiento.</li>
+      </ol>
+      <div class="video-container">
+        <iframe 
+          src="https://www.youtube.com/embed/mRPRYk7P4EE"
+          title="Mantenimiento Correctivo PC"
+          allowfullscreen>
+        </iframe>
+        <a class="video-link" href="https://youtu.be/mRPRYk7P4EE" target="_blank">🔗 Ver en YouTube</a>
+      </div>
+    </div>
+
+    <!-- MANTENIMIENTO PREDICTIVO -->
+    <div id="predictivo" class="maintenance-steps hidden">
+      <h2>🔹 Mantenimiento Predictivo</h2>
+      <ol>
+        <li>Monitorear temperaturas, voltajes y rendimiento.</li>
+        <li>Usar software de diagnóstico preventivo.</li>
+        <li>Detectar patrones de desgaste en hardware.</li>
+        <li>Prevenir fallas reemplazando piezas antes de que fallen.</li>
+      </ol>
+      <div class="video-container">
+        <iframe 
+          src="https://www.youtube.com/embed/n_Qmr-f1BLg"
+          title="Mantenimiento Predictivo PC"
+          allowfullscreen>
+        </iframe>
+        <a class="video-link" href="https://youtu.be/n_Qmr-f1BLg" target="_blank">🔗 Ver en YouTube</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function showMaintenance() {
+      const selector = document.getElementById("maintenanceSelector");
+      const value = selector.value;
+
+      // Ocultar todos
+      document.querySelectorAll(".maintenance-steps").forEach(step => {
+        step.classList.add("hidden");
+      });
+
+      // Mostrar el seleccionado
+      if (value) {
+        document.getElementById(value).classList.remove("hidden");
+      }
+    }
+  </script>
+</body>
+</html>

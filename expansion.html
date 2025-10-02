@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expansión HDD y RAM - Paso a Paso</title>
+  <style>
+    body {
+      background-color: #1e1e2e;
+      color: #eaeaea;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      display: flex;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: #2a2a40;
+      min-height: 100vh;
+      padding: 15px;
+    }
+
+    .sidebar h2, .sidebar p {
+      color: #fff;
+      text-align: center;
+    }
+
+    .sidebar nav a {
+      display: block;
+      padding: 10px;
+      margin: 5px 0;
+      text-decoration: none;
+      color: #ddd;
+      border-radius: 5px;
+    }
+
+    .sidebar nav a:hover, .sidebar nav a.active {
+      background: #3f51b5;
+      color: #fff;
+    }
+
+    .content {
+      flex: 1;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #4db6ff;
+    }
+
+    .cards-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: #2d2d44;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
+
+    .card h2 {
+      color: #4db6ff;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .card-img {
+      width: 100%;
+      max-height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: zoom-in;
+      transition: transform 0.3s ease;
+      margin-bottom: 8px;
+    }
+
+    .card-img:hover {
+      transform: scale(1.05);
+    }
+
+    /* ==== MODAL ==== */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      padding-top: 60px;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.9);
+      overflow: auto;
+    }
+
+    .modal-content {
+      margin: auto;
+      display: block;
+      max-width: 80%;
+      max-height: 80%;
+      border-radius: 10px;
+      animation: zoomIn 0.5s ease;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 35px;
+      color: #fff;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: #ff4d4d;
+    }
+
+    #caption {
+      margin: 15px auto;
+      text-align: center;
+      color: #ccc;
+      font-size: 18px;
+      max-width: 80%;
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <h2>Computadoras</h2>
+    <p>Guía Completa</p>
+    <nav>
+      <a href="index.html">📖 Introducción</a>
+      <a href="evolucion.html">📜 Evolución</a>
+      <a href="componentes.html">🔧 Componentes</a>
+      <a href="ensamblaje.html">🖥️ Ensamble</a>
+      <a href="mantenimiento.html">🛠️ Mantenimientos</a>
+      <a href="fichatecnica.html">📑 Fichas Técnicas</a>
+      <a href="expansion.html" class="active">💽 Expansión HDD y RAM</a>
+<li><a href="fallas.html">⚠️ Efectos al quitar componentes</a></li>
+<li><a href="cotizacion.html">💰 Cotización</a></li>
+
+    </nav>
+  </aside>
+
+  <main class="content">
+    <h1>Expansión de HDD y RAM</h1>
+    <section class="cards-container">
+      <article class="card">
+        <img src="img/paso1.jpg" alt="Paso 1: Apagar el PC" class="card-img" onclick="openImage(this)">
+        <h2>Paso 1: Apagar el equipo</h2>
+        <p>Asegúrese de apagar completamente el computador y desconectarlo de la corriente.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/d.jpg" alt="Paso 2: Retirar cables" class="card-img" onclick="openImage(this)">
+        <h2>Paso 2: Desconectar cables</h2>
+        <p>Quite todos los cables de alimentación, periféricos y red antes de abrir el gabinete.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/c.jpg" alt="Paso 3: Retirar tapa" class="card-img" onclick="openImage(this)">
+        <h2>Paso 3: Retirar la tapa del gabinete</h2>
+        <p>Use un destornillador para quitar los tornillos laterales y retire la tapa.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/b.jpg" alt="Paso 4: Descarga estática" class="card-img" onclick="openImage(this)">
+        <h2>Paso 4: Descargarse de estática</h2>
+        <p>Antes de tocar los componentes, toque una superficie metálica para evitar daños por electricidad estática.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/paso5.jpg" alt="Paso 5: Localizar ranuras RAM" class="card-img" onclick="openImage(this)">
+        <h2>Paso 5: Localizar ranuras RAM</h2>
+        <p>Identifique las ranuras DIMM de la tarjeta madre, generalmente al lado del procesador.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/p.jpg" alt="Paso 6: Colocar RAM" class="card-img" onclick="openImage(this)">
+        <h2>Paso 6: Insertar la RAM</h2>
+        <p>Abra las pestañas laterales y coloque el módulo en la posición correcta hasta escuchar un clic.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/paso7.jpg" alt="Paso 7: Asegurar RAM" class="card-img" onclick="openImage(this)">
+        <h2>Paso 7: Verificar RAM</h2>
+        <p>Asegúrese de que la memoria quedó firme y las pestañas sujetas en ambos lados.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/paso8.jpg" alt="Paso 8: Ubicar bahía HDD" class="card-img" onclick="openImage(this)">
+        <h2>Paso 8: Ubicar bahía del disco</h2>
+        <p>Identifique el espacio libre en el gabinete para el nuevo HDD o SSD.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/paso9.jpg" alt="Paso 9: Colocar HDD" class="card-img" onclick="openImage(this)">
+        <h2>Paso 9: Instalar disco duro</h2>
+        <p>Inserte el disco en la bahía y alinéelo con los orificios de los tornillos.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/q.jpg" alt="Paso 10: Fijar HDD" class="card-img" onclick="openImage(this)">
+        <h2>Paso 10: Fijar con tornillos</h2>
+        <p>Use un destornillador para asegurar el disco al gabinete.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/paso11.jpg" alt="Paso 11: Conectar SATA" class="card-img" onclick="openImage(this)">
+        <h2>Paso 11: Conectar cable SATA</h2>
+        <p>Conecte el cable SATA desde la placa base hasta el nuevo disco duro.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/paso12.jpg" alt="Paso 12: Conectar energía" class="card-img" onclick="openImage(this)">
+        <h2>Paso 12: Conectar alimentación</h2>
+        <p>Conecte el cable de energía desde la fuente de poder al disco duro.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/s.jpg" alt="Paso 13: Revisar conexiones" class="card-img" onclick="openImage(this)">
+        <h2>Paso 13: Verificar conexiones</h2>
+        <p>Compruebe que tanto la RAM como el HDD estén firmes y bien conectados.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/paso14.jpg" alt="Paso 14: Cerrar gabinete" class="card-img" onclick="openImage(this)">
+        <h2>Paso 14: Cerrar gabinete</h2>
+        <p>Coloque de nuevo la tapa lateral y ajuste los tornillos retirados.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/paso15.jpg" alt="Paso 15: Reconectar cables" class="card-img" onclick="openImage(this)">
+        <h2>Paso 15: Reconectar cables</h2>
+        <p>Conecte nuevamente los periféricos, red y el cable de corriente.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/paso16.jpg" alt="Paso 16: Encender y probar" class="card-img" onclick="openImage(this)">
+        <h2>Paso 16: Encender el equipo</h2>
+        <p>Encienda el PC y verifique en la BIOS o sistema operativo que los nuevos componentes sean reconocidos.</p>
+      </article>
+    </section>
+
+    <!-- ==== MODAL ==== -->
+    <div id="imageModal" class="modal" onclick="closeOnOutsideClick(event)">
+      <span class="close" onclick="closeImage()">&times;</span>
+      <img class="modal-content" id="modalImage">
+      <div id="caption"></div>
+    </div>
+  </main>
+
+<script>
+  function openImage(imgElement) {
+    var modal = document.getElementById("imageModal");
+    var modalImg = document.getElementById("modalImage");
+    var captionText = document.getElementById("caption");
+
+    modal.style.display = "block";
+    modalImg.src = imgElement.src;
+    captionText.innerHTML = imgElement.alt;
+  }
+
+  function closeImage() {
+    document.getElementById("imageModal").style.display = "none";
+  }
+
+  function closeOnOutsideClick(event) {
+    var modal = document.getElementById("imageModal");
+    if (event.target === modal) {
+      modal.style.display = "none";
+    }
+  }
+</script>
+</body>
+</html>

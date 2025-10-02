@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desensamble y Ensamble del Computador</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="layout">
+    <!-- ==== SIDEBAR ==== -->
+    <aside class="sidebar">
+      <h2>Computadoras</h2>
+      <p>Guía Completa</p>
+      <nav>
+        <a href="index.html">📖 Introducción</a>
+        <a href="evolucion.html">📜 Evolución del Computador</a>
+        <a href="componentes.html">🔧 Partes del Computador</a>
+        <a href="ensamblaje.html" class="active">🖥️ Ensamble y Desensamble del PC</a>
+ 	<a href="mantenimiento.html">🛠️ Mantenimientos</a>
+  <li><a href="fichatecnica.html">📑 Fichas Técnicas</a></li>
+<li><a href="expansion.html">💽 Expansión HDD y RAM</a></li>
+<li><a href="fallas.html">⚠️ Efectos al quitar componentes</a></li>
+<li><a href="cotizacion.html">💰 Cotización</a></li>
+      </nav>
+    </aside>
+
+    <!-- ==== CONTENIDO PRINCIPAL ==== -->
+    <main class="content">
+      <header>
+        <h1>Ensamblaje del Computador</h1>
+        <p>Paso a paso para armar un PC de escritorio.</p>
+      </header>
+
+      <!-- Barra de búsqueda -->
+      <div class="search-bar">
+        <input type="text" placeholder="Buscar un paso del ensamblaje..." class="search-input">
+      </div>
+
+<section class="cards-container">
+
+  <!-- ==== HERRAMIENTAS ==== -->
+  <article class="card card-blue">
+    <img src="img/a.jpg" alt="Herramientas necesarias" class="card-img" onclick="openImage(this)">
+    <h2>Herramientas necesarias</h2>
+    <ul>
+      <li>Destornilladores de estrella (Phillips) y planos</li>
+      <li>Juego de puntas imantadas</li>
+      <li>Pulsera antiestática</li>
+      <li>Pinzas y extractor de componentes</li>
+      <li>Brocha suave y aire comprimido</li>
+      <li>Pasta térmica</li>
+      <li>Alcohol isopropílico y paños de microfibra</li>
+      <li>Recipientes para organizar tornillos</li>
+    </ul>
+  </article>
+
+  <!-- ===================== DESENSAMBLE ===================== -->
+  <article class="card card-green">
+    <img src="img/b.jpg" alt="Preparar área de trabajo" class="card-img" onclick="openImage(this)">
+    <h2>1. Preparar el área</h2>
+    <p>Apagar y desconectar el computador. Usar pulsera antiestática y preparar herramientas.</p>
+  </article>
+
+  <article class="card card-green">
+    <img src="img/c.jpg" alt="Quitar panel lateral" class="card-img" onclick="openImage(this)">
+    <h2>2. Retirar paneles del gabinete</h2>
+    <p>Quitar tornillos traseros y deslizar panel lateral para acceder al interior.</p>
+  </article>
+
+  <article class="card card-green">
+    <img src="img/d.jpg" alt="Desconectar cables" class="card-img" onclick="openImage(this)">
+    <h2>3. Desconectar cables</h2>
+    <p>Retirar con cuidado los cables de energía y datos (SATA, PCIe, etc.).</p>
+  </article>
+
+  <article class="card card-green">
+    <img src="img/e.jpg" alt="Quitar tarjeta gráfica" class="card-img" onclick="openImage(this)">
+    <h2>4. Retirar tarjeta gráfica</h2>
+    <p>Desatornillar la gráfica del soporte y presionar el seguro de la ranura PCIe.</p>
+  </article>
+
+  <article class="card card-green">
+    <img src="img/f.jpg" alt="Quitar memorias RAM" class="card-img" onclick="openImage(this)">
+    <h2>5. Retirar memoria RAM</h2>
+    <p>Pulsar las pestañas laterales y extraer los módulos con cuidado.</p>
+  </article>
+
+  <article class="card card-green">
+    <img src="img/g.jpg" alt="Desmontar almacenamiento" class="card-img" onclick="openImage(this)">
+    <h2>6. Retirar discos duros y SSD</h2>
+    <p>Quitar los tornillos de las bahías y extraer discos de almacenamiento.</p>
+  </article>
+
+  <article class="card card-green">
+    <img src="img/h.jpg" alt="Retirar disipador" class="card-img" onclick="openImage(this)">
+    <h2>7. Retirar disipador y ventiladores</h2>
+    <p>Desatornillar y desconectar el sistema de refrigeración.</p>
+  </article>
+
+  <article class="card card-green">
+    <img src="img/i.jpg" alt="Retirar procesador" class="card-img" onclick="openImage(this)">
+    <h2>8. Retirar procesador</h2>
+    <p>Levantar la palanca del socket y retirar el CPU con cuidado.</p>
+  </article>
+
+  <article class="card card-green">
+    <img src="img/j.jpg" alt="Quitar fuente de poder" class="card-img" onclick="openImage(this)">
+    <h2>9. Retirar la fuente de poder</h2>
+    <p>Desatornillar desde la parte trasera y extraer la PSU.</p>
+  </article>
+
+  <article class="card card-green">
+    <img src="img/k.jpg" alt="Retirar placa base" class="card-img" onclick="openImage(this)">
+    <h2>10. Retirar la placa base</h2>
+    <p>Quitar todos los tornillos de fijación y levantar la motherboard con cuidado.</p>
+  </article>
+
+  <!-- ===================== ENSAMBLE ===================== -->
+  <article class="card card-orange">
+    <img src="img/l.jpg" alt="Montar fuente de poder" class="card-img" onclick="openImage(this)">
+    <h2>1. Montar la fuente de poder</h2>
+    <p>Instalar la PSU en su compartimento y fijar con tornillos.</p>
+  </article>
+
+  <article class="card card-orange">
+    <img src="img/m.jpg" alt="Colocar placa base" class="card-img" onclick="openImage(this)">
+    <h2>2. Instalar la placa base</h2>
+    <p>Alinear con los separadores del gabinete y fijar con tornillos.</p>
+  </article>
+
+  <article class="card card-orange">
+    <img src="img/n.jpg" alt="Instalar procesador" class="card-img" onclick="openImage(this)">
+    <h2>3. Instalar procesador</h2>
+    <p>Colocar el CPU en el socket, cerrar la palanca y aplicar pasta térmica.</p>
+  </article>
+
+  <article class="card card-orange">
+    <img src="img/o.jpg" alt="Montar disipador" class="card-img" onclick="openImage(this)">
+    <h2>4. Instalar disipador</h2>
+    <p>Colocar el sistema de refrigeración y conectar su cable al header CPU_FAN.</p>
+  </article>
+
+  <article class="card card-orange">
+    <img src="img/p.jpg" alt="Insertar memoria RAM" class="card-img" onclick="openImage(this)">
+    <h2>5. Insertar memoria RAM</h2>
+    <p>Colocar los módulos en las ranuras DIMM hasta que encajen en las pestañas.</p>
+  </article>
+
+  <article class="card card-orange">
+    <img src="img/q.jpg" alt="Instalar almacenamiento" class="card-img" onclick="openImage(this)">
+    <h2>6. Instalar discos de almacenamiento</h2>
+    <p>Fijar HDD/SSD en bahías o ranuras M.2 y conectar cables de datos y energía.</p>
+  </article>
+
+  <article class="card card-orange">
+    <img src="img/r.jpg" alt="Montar tarjeta gráfica" class="card-img" onclick="openImage(this)">
+    <h2>7. Instalar tarjeta gráfica</h2>
+    <p>Insertar en ranura PCIe y fijar con tornillo en el bracket.</p>
+  </article>
+
+  <article class="card card-orange">
+    <img src="img/s.jpg" alt="Conectar cables" class="card-img" onclick="openImage(this)">
+    <h2>8. Conectar cables</h2>
+    <p>
+      Conectar: ATX 24 pines, CPU 8 pines, SATA, PCIe, USB y panel frontal.
+    </p>
+  </article>
+
+  <article class="card card-orange">
+    <img src="img/t.jpg" alt="Revisar y encender" class="card-img" onclick="openImage(this)">
+    <h2>9. Revisión final</h2>
+    <p>
+      Verificar conexiones, encender el equipo y comprobar que todos los
+      ventiladores funcionan y el sistema arranca correctamente.
+    </p>
+  </article>
+
+</section>
+<!-- ===== VISOR DE IMÁGENES (MODAL) ===== -->
+<div id="imageModal" class="modal" onclick="closeOnOutsideClick(event)">
+  <span class="close" onclick="closeImage()">&times;</span>
+  <img class="modal-content" id="modalImage">
+  <div id="caption"></div>
+</div>
+
+<script>
+  // Abre la imagen en el modal
+  function openImage(imgElement) {
+    var modal = document.getElementById("imageModal");
+    var modalImg = document.getElementById("modalImage");
+    var captionText = document.getElementById("caption");
+
+    modal.style.display = "block";
+    modalImg.src = imgElement.src;
+    captionText.innerHTML = imgElement.alt;
+  }
+
+  // Cierra el modal
+  function closeImage() {
+    document.getElementById("imageModal").style.display = "none";
+  }
+
+  // Cierra el modal si se hace clic fuera de la imagen
+  function closeOnOutsideClick(event) {
+    var modal = document.getElementById("imageModal");
+    var modalImg = document.getElementById("modalImage");
+
+    if (event.target === modal) {
+      modal.style.display = "none";
+    }
+  }
+</script>
+<script>
+  // === BARRA DE BÚSQUEDA ===
+  const searchInput = document.querySelector(".search-input");
+  const cards = document.querySelectorAll(".cards-container .card");
+
+  searchInput.addEventListener("keyup", () => {
+    const filter = searchInput.value.toLowerCase();
+
+    cards.forEach(card => {
+      const title = card.querySelector("h2") ? card.querySelector("h2").textContent.toLowerCase() : "";
+      const body = card.textContent.toLowerCase(); // 🔹 Busca en todo el texto de la tarjeta
+
+      if (title.includes(filter) || body.includes(filter)) {
+        card.style.display = "block";
+      } else {
+        card.style.display = "none";
+      }
+    });
+  });
+</script>
+

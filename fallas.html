@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Efectos al quitar componentes del PC</title>
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      color: #2c3e50;
+    }
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 220px;
+      background: #2c3e50;
+      color: #fff;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .sidebar h1 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar ul li {
+      margin: 10px 0;
+    }
+
+    .sidebar ul li a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .content {
+      margin-left: 240px;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #1a5276; /* azul marino */
+    }
+
+    .cards-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    .card h2 {
+      color: #154360; /* azul más fuerte */
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #424949; /* gris oscuro */
+    }
+
+    .video-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    video {
+      width: 70%;
+      max-width: 900px;
+      border-radius: 10px;
+      outline: none;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    /* === JUEGO DIDÁCTICO === */
+    .game-container {
+      margin-top: 40px;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    .game-container h2 {
+      color: #154360;
+      margin-bottom: 15px;
+    }
+
+    .buttons {
+      margin: 15px 0;
+    }
+
+    .buttons button {
+      margin: 5px;
+      padding: 10px 20px;
+      font-size: 14px;
+      background: #1a5276;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .buttons button:hover {
+      background: #154360;
+    }
+
+    .pc-status {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .on {
+      background: #27ae60;
+    }
+
+    .off {
+      background: #c0392b;
+    }
+  </style>
+</head>
+<body>
+  <!-- ======== SIDEBAR ======== -->
+  <aside class="sidebar">
+    <h1>Computadores</h1>
+    <p>Menú principal</p>
+    <ul>
+      <li><a href="index.html">📖 Introducción</a></li>
+      <li><a href="evolucion.html">📜 Evolución del Computador</a></li>
+      <li><a href="componentes.html">🔧 Partes del Computador</a></li>
+      <li><a href="ensamblaje.html">🖥️ Ensamble y Desensamble</a></li>
+      <li><a href="mantenimiento.html">🛠️ Mantenimientos</a></li>
+      <li><a href="fichatecnica.html">📑 Fichas Técnicas</a></li>
+      <li><a href="expansion.html">💽 Expansión HDD y RAM</a></li>
+      <li><a href="fallas.html" class="active">⚠️ Efectos al quitar componentes</a></li>
+<li><a href="cotizacion.html">💰 Cotización</a></li>
+    </ul>
+  </aside>
+
+  <!-- ======== CONTENIDO ======== -->
+  <main class="content">
+    <h1>⚠️ ¿Qué pasa si quitamos un componente del PC?</h1>
+
+    <div class="cards-container">
+      <!-- Disco Duro -->
+      <div class="card">
+        <h2>💽 Quitar solo el Disco Duro</h2>
+        <p>
+          El PC enciende, pero no podrá cargar el sistema operativo ni programas. 
+          Se quedará en la BIOS o mostrará un error de "No boot device".
+        </p>
+      </div>
+
+      <!-- Procesador -->
+      <div class="card">
+        <h2>🖥️ Quitar solo el Procesador</h2>
+        <p>
+          El PC no encenderá en absoluto. Los ventiladores pueden girar, 
+          pero no habrá señal de video ni POST porque el procesador es esencial.
+        </p>
+      </div>
+
+      <!-- RAM -->
+      <div class="card">
+        <h2>📀 Quitar solo la Memoria RAM</h2>
+        <p>
+          El PC enciende, pero no arranca. La tarjeta madre emitirá pitidos de error (beeps) 
+          indicando que no hay memoria instalada.
+        </p>
+      </div>
+    </div>
+
+<!-- VIDEO UNICO -->
+<div class="video-container">
+  <iframe width="70%" height="400" 
+    src="https://www.youtube.com/embed/dPsKYqEY0ok" 
+    title="Efectos al quitar componentes del PC" 
+    frameborder="0" 
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+    allowfullscreen>
+  </iframe>
+</div>
+
+
+    <!-- ====== JUEGO DIDÁCTICO ====== -->
+    <div class="game-container">
+      <h2>🎮 Juego Interactivo: ¿Funciona el PC?</h2>
+      <p>Selecciona qué componentes están conectados y prueba encender el PC:</p>
+
+      <div class="buttons">
+        <button onclick="toggleComponent('hdd')">💽 Disco Duro</button>
+        <button onclick="toggleComponent('cpu')">🖥️ Procesador</button>
+        <button onclick="toggleComponent('ram')">📀 Memoria RAM</button>
+      </div>
+
+      <button onclick="powerPC()">⚡ Encender PC</button>
+
+      <div id="pc-status" class="pc-status off">PC Apagado</div>
+    </div>
+  </main>
+
+  <script>
+    const components = {
+      hdd: false,
+      cpu: false,
+      ram: false
+    };
+
+    function toggleComponent(comp) {
+      components[comp] = !components[comp];
+      alert((components[comp] ? "✅ Conectado: " : "❌ Desconectado: ") + comp.toUpperCase());
+    }
+
+    function powerPC() {
+      const status = document.getElementById("pc-status");
+
+      if (!components.cpu) {
+        status.textContent = "❌ El PC no enciende (Falta el Procesador)";
+        status.className = "pc-status off";
+        return;
+      }
+      if (!components.ram) {
+        status.textContent = "⚠️ El PC enciende pero emite pitidos (Falta RAM)";
+        status.className = "pc-status off";
+        let beep = new Audio("https://actions.google.com/sounds/v1/alarms/beep_short.ogg");
+        beep.play();
+        return;
+      }
+      if (!components.hdd) {
+        status.textContent = "⚠️ El PC enciende pero no arranca el sistema (Falta Disco Duro)";
+        status.className = "pc-status off";
+        return;
+      }
+
+      status.textContent = "✅ El PC enciende correctamente y carga el sistema";
+      status.className = "pc-status on";
+    }
+  </script>
+</body>
+</html>
